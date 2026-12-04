@@ -1,0 +1,196 @@
+/* ==========================================================================
+   APEX AI TELEMETRY COACH MODAL STYLES
+   ========================================================================== */
+
+.ai-modal-drawer {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 100;
+  display: none;
+  align-items: flex-end;
+}
+
+.ai-modal-drawer.active {
+  display: flex;
+}
+
+.ai-drawer-sheet {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border-top: 2px solid var(--accent-cyan);
+  border-radius: 20px 20px 0 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 85%;
+  overflow-y: auto;
+  box-shadow: 0 -10px 40px rgba(0, 243, 255, 0.2);
+  animation: slideUpDrawer 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpDrawer {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.ai-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-dark);
+  padding-bottom: 10px;
+}
+
+.ai-identity-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-icon-bubble {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--accent-cyan-soft);
+  border: 1px solid var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  font-size: 0.95rem;
+}
+
+.ai-engine-tag {
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  font-weight: 900;
+  color: var(--accent-cyan);
+}
+
+.ai-engine-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.btn-close-ai-sheet {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.ai-insight-hero-card {
+  background: #111116;
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ai-insight-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ai-cat-pill {
+  background: var(--neon-red-soft);
+  border: 1px solid var(--border-red);
+  color: var(--neon-red);
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  font-weight: 900;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.ai-gain-pill {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid var(--accent-green);
+  color: var(--accent-green);
+  font-family: var(--font-hud);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ai-insight-headline {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.ai-insight-lead {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.ai-section-box {
+  background: #111116;
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.ai-section-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--neon-red);
+  margin-bottom: 4px;
+}
+
+.ai-section-body-text {
+  font-size: 0.7rem;
+  color: #c4c8cd;
+  line-height: 1.45;
+}
+
+.ai-chassis-box {
+  background: rgba(0, 243, 255, 0.04);
+  border: 1px solid var(--border-cyan);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.ai-chassis-box .ai-section-head {
+  color: var(--accent-cyan);
+}
+
+.btn-apply-ai-sim {
+  background: var(--neon-red);
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 15px var(--neon-red-glow);
+  transition: all 0.2s;
+}
+
+.btn-apply-ai-sim.applied {
+  background: var(--accent-green);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+}

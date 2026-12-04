@@ -1,0 +1,405 @@
+/* ==========================================================================
+   MODULE 1: COCKPIT & DYNAMIC HUD STYLES
+   ========================================================================== */
+
+.hud-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hud-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.hud-title-tag {
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.gear-indicator {
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--neon-red);
+  background: var(--neon-red-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-red);
+}
+
+/* SHIFT BAR LEDS */
+.shift-bar-hud {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.shift-led {
+  flex: 1;
+  height: 12px;
+  background-color: #202028;
+  border-radius: 2px;
+  transition: all 0.08s ease;
+}
+
+.shift-led.led-green.active {
+  background-color: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+.shift-led.led-yellow.active {
+  background-color: #f59e0b;
+  box-shadow: 0 0 10px #f59e0b;
+}
+
+.shift-led.led-red.active {
+  background-color: #d70f23;
+  box-shadow: 0 0 12px #d70f23;
+}
+
+.shift-led.led-shift.active {
+  background-color: #a855f7;
+  box-shadow: 0 0 14px #a855f7;
+  animation: flashShift 0.2s infinite alternate;
+}
+
+@keyframes flashShift {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.rpm-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.rpm-counter {
+  font-family: var(--font-hud);
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.rpm-unit-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.throttle-pwm-badge {
+  background: var(--neon-red-soft);
+  border: 1px solid var(--border-red);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--neon-red);
+}
+
+/* STATS ROW GRID */
+.cockpit-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat-tile {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stat-tile.speed-tile {
+  border-left: 3px solid var(--neon-red);
+}
+
+.stat-tile.pos-tile {
+  border-left: 3px solid var(--accent-cyan);
+}
+
+.stat-tile-label {
+  font-family: var(--font-hud);
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.speed-value-wrap, .pos-value-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.speed-huge-text, .pos-huge-text {
+  font-family: var(--font-hud);
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+
+.speed-kmh-text {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--neon-red);
+}
+
+.pos-total-text {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.speed-progress-bar {
+  width: 100%;
+  height: 4px;
+  background-color: #22222a;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.speed-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff4d4d, var(--neon-red));
+  width: 75%;
+  transition: width 0.15s ease;
+}
+
+.delta-badge {
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  font-weight: 800;
+  border: 1px solid transparent;
+}
+
+.delta-badge.delta-neg {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+.delta-badge.delta-pos {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* FPV MULTI-CAMERA STREAM VIEW */
+.fpv-stream-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fpv-stream-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #121217;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.fpv-cam-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.fpv-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--neon-red);
+  box-shadow: 0 0 8px var(--neon-red);
+  animation: pulseNeon 1.5s infinite alternate;
+}
+
+.btn-cycle-cam {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--accent-cyan-soft);
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: var(--font-hud);
+  font-size: 0.62rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-cycle-cam:hover {
+  background: var(--accent-cyan);
+  color: #000;
+}
+
+.fpv-video-simulation {
+  height: 160px;
+  background: radial-gradient(circle at center, #171822 0%, #070709 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.fpv-scanlines {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+.fpv-crosshair {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px; height: 40px;
+  border: 1px dashed rgba(0, 243, 255, 0.3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fpv-crosshair::before {
+  content: '+';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(0, 243, 255, 0.5);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.fpv-hud-top-meta {
+  z-index: 2;
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.5px;
+}
+
+.fpv-hud-top-meta .lap-best {
+  color: var(--neon-red);
+  font-weight: 800;
+  display: block;
+  margin-top: 2px;
+}
+
+.spectator-badge-pill {
+  align-self: flex-end;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+}
+
+/* FLAGS CONTROLLER */
+.flag-selector-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.flag-btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn-flag-option {
+  background-color: #1a1a22;
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 9px 4px;
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-flag-option.active {
+  border-color: var(--neon-red);
+  background: var(--neon-red-soft);
+  box-shadow: 0 0 10px var(--neon-red-soft);
+}
+
+/* OVERDRIVE HOLD BUTTON */
+.btn-overdrive-boost {
+  width: 100%;
+  background: linear-gradient(135deg, var(--neon-red), #9c0515);
+  border: none;
+  border-radius: 8px;
+  padding: 16px 10px;
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px var(--neon-red-glow);
+  transition: all 0.15s ease;
+}
+
+.btn-overdrive-boost:active, .btn-overdrive-boost.boosting {
+  transform: scale(0.98);
+  background: linear-gradient(135deg, #ff1a35, var(--neon-red));
+  box-shadow: 0 0 25px var(--neon-red);
+}
+
+.boost-tip-text {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  margin-top: -6px;
+}

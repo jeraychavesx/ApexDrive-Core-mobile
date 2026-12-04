@@ -1,0 +1,244 @@
+/* ==========================================================================
+   MODULE 5: PILOT PASSPORT & E-SPORTS LEADERBOARD STYLES
+   ========================================================================== */
+
+.passport-profile-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-cyan);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.08);
+}
+
+.passport-top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pilot-avatar-frame {
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--accent-cyan-soft);
+  border: 2px solid var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-cyan);
+  font-size: 1.4rem;
+}
+
+.pilot-names-col {
+  flex: 1;
+}
+
+.pilot-nick-text {
+  font-family: var(--font-hud);
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.pilot-team-text {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.rank-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--neon-red);
+  font-family: var(--font-hud);
+  font-size: 0.62rem;
+  font-weight: 900;
+  margin-top: 3px;
+}
+
+.elo-score-box {
+  background: #111116;
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  padding: 4px 8px;
+  text-align: center;
+}
+
+.elo-score-label {
+  font-family: var(--font-hud);
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.elo-score-num {
+  font-family: var(--font-hud);
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+/* TROPHY SHELF */
+.trophy-shelf-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #101015;
+  border-radius: 6px;
+  padding: 8px 4px;
+  border: 1px solid var(--border-dark);
+}
+
+.trophy-podium-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trophy-icon-symbol {
+  font-size: 1.1rem;
+}
+
+.trophy-qty-num {
+  font-family: var(--font-hud);
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.trophy-desc-label {
+  font-family: var(--font-hud);
+  font-size: 0.55rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.trophy-separator-line {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border-dark);
+}
+
+/* CAREER STATS 2x2 GRID */
+.career-stats-matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.matrix-stat-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.matrix-stat-title {
+  font-family: var(--font-hud);
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+
+.matrix-stat-value {
+  font-family: var(--font-hud);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff;
+  margin-top: 4px;
+}
+
+/* LEADERBOARD TABLE */
+.leaderboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.leaderboard-filter-tabs {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-filter-tab {
+  flex: 1;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 4px;
+  padding: 6px 2px;
+  color: var(--text-muted);
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-filter-tab.active {
+  border-color: var(--neon-red);
+  background: var(--neon-red-soft);
+  color: #fff;
+}
+
+.leaderboard-table-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-dark);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ranking-driver-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.ranking-driver-row:last-child {
+  border-bottom: none;
+}
+
+.ranking-driver-row.my-row {
+  background: var(--neon-red-soft);
+  border-left: 3px solid var(--neon-red);
+}
+
+.rank-pos-col {
+  width: 32px;
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--text-muted);
+}
+
+.rank-pos-col.top-gold { color: #f59e0b; }
+.rank-pos-col.top-silver { color: #d1d5db; }
+.rank-pos-col.top-bronze { color: #d97706; }
+
+.rank-info-col {
+  flex: 1;
+}
+
+.rank-pilot-nick {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.rank-pilot-team {
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.rank-metric-col {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #fff;
+}

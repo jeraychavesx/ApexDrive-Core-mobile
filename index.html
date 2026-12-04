@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ApexDrive Mobile App Core - Beta 2.5</title>
+  <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
+
+  <!-- FUENTES OFICIALES (ORBITRON & MONTSERRAT) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- ICONOS FONT AWESOME 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- HOJA DE ESTILO MAESTRA UNIFICADA -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- CONTENEDOR NATIVO MÓVIL (100% RESPONSIVE EN CUALQUIER CELULAR / PWA) -->
+  <div class="mobile-app-root">
+
+    <!-- 1. HEADER HUD: LOGO, USUARIO ACTIVO / LOGIN Y BOTÓN AI COACH -->
+    <header class="app-header-hud">
+      <div class="header-brand">
+        <img src="assets/img/logo.png" alt="ApexDrive" class="brand-logo-img">
+        <div class="brand-text">
+          <span class="apex">APEX</span><span class="core">DRIVE</span>
+        </div>
+      </div>
+
+      <div class="header-actions-group">
+        <!-- Botón / Badge de Usuario Logueado -->
+        <button class="btn-pilot-session" id="btnOpenLoginModal" title="Cuenta de Piloto">
+          <i class="fa-solid fa-user-astronaut"></i>
+          <span class="session-pilot-callsign" id="headerPilotCallsign">CyberRacer_X</span>
+        </button>
+
+        <!-- Botón Apex AI Coach -->
+        <button class="btn-ai-header" id="btnOpenAiCoach" aria-label="Abrir Apex AI Coach">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>AI COACH</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. CONTENEDOR DE PESTAÑAS (SCROLLABLE VIEW) -->
+    <main class="app-view-container">
+
+      <!-- ==========================================
+           MÓDULO 1: COCKPIT & HUD DINÁMICO
+           ========================================== -->
+      <section class="tab-view active" id="viewCockpit">
+        
+        <!-- Tacómetro y Barra de Shift Lights -->
+        <div class="hud-card tachometer-card">
+          <div class="hud-card-header">
+            <span class="hud-title-tag">// ENGINE TELEMETRY & TACHOMETER</span>
+            <span class="gear-indicator" id="cockpitGear">GEAR 2</span>
+          </div>
+
+          <!-- Barra de 8 LEDs Reactivos -->
+          <div class="shift-bar-hud">
+            <div class="shift-led led-green"></div>
+            <div class="shift-led led-green"></div>
+            <div class="shift-led led-green"></div>
+            <div class="shift-led led-yellow"></div>
+            <div class="shift-led led-yellow"></div>
+            <div class="shift-led led-red"></div>
+            <div class="shift-led led-red"></div>
+            <div class="shift-led led-shift"></div>
+          </div>
+
+          <!-- Fila de RPM y PWM -->
+          <div class="rpm-meta-row">
+            <div class="rpm-display-wrap">
+              <span class="rpm-counter" id="cockpitRpmVal">5400</span>
+              <span class="rpm-unit-label">RPM</span>
+            </div>
+            <div class="throttle-pwm-badge" id="cockpitThrottlePwm">PWM: 78%</div>
+          </div>
+        </div>
+
+        <!-- Grilla 2x1 de Métricas Rápidas -->
+        <div class="cockpit-stats-grid">
+          <!-- Velocímetro -->
+          <div class="stat-tile speed-tile">
+            <span class="stat-tile-label">VELOCIDAD</span>
+            <div class="speed-value-wrap">
+              <span class="speed-huge-text" id="cockpitSpeedVal">44.8</span>
+              <span class="speed-kmh-text">KM/H</span>
+            </div>
+            <div class="speed-progress-bar">
+              <div class="speed-progress-fill" id="cockpitSpeedFill"></div>
+            </div>
+          </div>
+
+          <!-- Posición y Delta -->
+          <div class="stat-tile pos-tile">
+            <span class="stat-tile-label">POSICIÓN EN PISTA</span>
+            <div class="pos-value-wrap">
+              <span class="pos-huge-text" id="cockpitPosVal">P2</span>
+              <span class="pos-total-text">/ 16</span>
+            </div>
+            <div class="delta-badge delta-neg" id="cockpitDeltaBadge">
+              DELTA: -0.28s
+            </div>
+          </div>
+        </div>
+
+        <!-- Transmisión FPV Multi-Cámara -->
+        <div class="fpv-stream-card">
+          <div class="fpv-stream-header">
+            <div class="fpv-cam-tag">
+              <span class="fpv-live-dot"></span>
+              <span id="fpvCamLabel">CAM 1 - ON-BOARD FPV</span>
+            </div>
+            <button class="btn-cycle-cam" id="btnCycleCam">
+              <i class="fa-solid fa-arrows-rotate"></i> CAMBIAR CÁMARA
+            </button>
+          </div>
+
+          <div class="fpv-video-simulation">
+            <div class="fpv-scanlines"></div>
+            <div class="fpv-crosshair"></div>
+
+            <div class="fpv-hud-top-meta">
+              <span class="fpv-res-tag">5.8 GHz // CH-R1</span>
+              <span class="fpv-fps-tag">60 FPS // 11ms LAN</span>
+            </div>
+
+            <div class="fpv-vehicle-backdrop">
+              <img src="assets/img/car.png" alt="ApexDrive Zero-1" class="fpv-car-render">
+            </div>
+
+            <div class="fpv-hud-bottom-telemetry">
+              <div class="telemetry-bar-item">
+                <span class="t-label">BATERÍA LiPo:</span>
+                <span class="t-val" id="cockpitBatteryVal">8.12V (88%)</span>
+              </div>
+              <div class="telemetry-bar-item">
+                <span class="t-label">TEMP ESC:</span>
+                <span class="t-val" id="cockpitEscTempVal">42.5°C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón de Aceleración / Nitro / Boost -->
+        <div class="boost-control-zone">
+          <button class="btn-boost-trigger" id="btnBoostAction">
+            <i class="fa-solid fa-bolt"></i> MANTÉN PRESIONADO PARA ACELERAR
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           NUEVO MÓDULO: COMPETENCIAS EN VIVO & REPLAYS
+           ========================================== -->
+      <section class="tab-view" id="viewLive">
+        
+        <!-- Tarjeta del Stream Principal En Vivo -->
+        <div class="live-stream-hero-card">
+          <div class="live-stream-header-row">
+            <div class="live-status-pill">
+              <span class="live-pulse-dot"></span>
+              <span>DIRECTO OFICIAL EN VIVO</span>
+            </div>
+            <span class="live-viewers-count"><i class="fa-solid fa-eye"></i> 142 ESPECTADORES</span>
+          </div>
+
+          <!-- Selector de Fuente de Video (Cámaras FPV vs YouTube) -->
+          <div class="live-source-selector-bar">
+            <button class="btn-source-pill active" data-source="cam1">
+              <i class="fa-solid fa-car-side"></i> CAM 1 (ON-BOARD)
+            </button>
+            <button class="btn-source-pill" data-source="cam2">
+              <i class="fa-solid fa-video"></i> CAM 2 (CHICANA)
+            </button>
+            <button class="btn-source-pill" data-source="cam3">
+              <i class="fa-solid fa-tower-broadcast"></i> CAM 3 (PADDOCK)
+            </button>
+            <button class="btn-source-pill source-youtube" data-source="youtube">
+              <i class="fa-brands fa-youtube"></i> YOUTUBE LIVE
+            </button>
+          </div>
+
+          <!-- Contenedor del Reproductor de Video -->
+          <div class="live-player-viewport" id="livePlayerViewport">
+            <!-- Capa FPV Simulada / WebRTC -->
+            <div class="live-fpv-feed active" id="liveFpvFeed">
+              <div class="feed-scanlines"></div>
+              <div class="feed-overlay-info">
+                <span class="feed-source-title" id="liveFeedSourceTitle">FPV CÁMARA 1 - ON-BOARD ZERO-1</span>
+                <span class="feed-signal-tag"><i class="fa-solid fa-wifi"></i> 5.8 GHz CH-R1 • 1080p60</span>
+              </div>
+              <img src="assets/img/car.png" alt="Live FPV" class="live-feed-backdrop" id="liveFeedBackdrop">
+              <div class="feed-telemetry-badge">
+                <span id="liveFeedTelemetryText">LÍDER: CyberRacer_X | VUELTA 8/12 | VEL: 54.2 KM/H</span>
+              </div>
+            </div>
+
+            <!-- Capa de Reproducción de YouTube Embed -->
+            <div class="live-youtube-feed" id="liveYoutubeFeed">
+              <iframe 
+                id="youtubeLiveIframe"
+                src="https://www.youtube-nocookie.com/embed/live_stream?channel=ApexDriveOfficial&autoplay=1&mute=1" 
+                title="ApexDrive YouTube Live Stream" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+
+          <!-- Controles de Transmisión -->
+          <div class="live-player-controls-row">
+            <div class="event-meta-info">
+              <span class="ev-title-live">Copa Zero-1 LAN Masters Bogotá</span>
+              <span class="ev-sub-live">Manga Final • 12 Vueltas Clasificatorias</span>
+            </div>
+            <button class="btn-audio-toggle" id="btnToggleLiveAudio">
+              <i class="fa-solid fa-volume-high"></i> AUDIO ON
+            </button>
+          </div>
+        </div>
+
+        <!-- Archivo Histórico de Grabaciones & Replays por Fechas -->
+        <div class="replays-archive-container">
+          <div class="replays-section-header">
+            <div>
+              <span class="hud-title-tag">// ARCHIVO DE GRABACIONES & VODS</span>
+              <h3 class="replays-main-title">Carreras Anteriores por Fecha</h3>
+            </div>
+          </div>
+
+          <!-- Selector y Filtros de Fecha -->
+          <div class="replays-filter-bar">
+            <button class="replay-filter-chip active" data-date-filter="all">TODAS</button>
+            <button class="replay-filter-chip" data-date-filter="2026-10">OCTUBRE 2026</button>
+            <button class="replay-filter-chip" data-date-filter="2026-09">SEPTIEMBRE 2026</button>
+            <button class="replay-filter-chip" data-date-filter="2026-08">AGOSTO 2026</button>
+          </div>
+
+          <!-- Lista de Grabaciones -->
+          <div class="replays-grid-list" id="replaysGridList"></div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           MÓDULO 3: SECTORES F1 & GHOST
+           ========================================== -->
+      <section class="tab-view" id="viewGhost">
+        
+        <!-- Header de Sectores -->
+        <div class="sectors-top-card">
+          <div class="sectors-card-head">
+            <span class="hud-title-tag">// SECTORES F1 & ANÁLISIS GHOST</span>
+            <span class="track-code-pill">CIRCUITO: TRK-01 (LAN BOGOTÁ)</span>
+          </div>
+
+          <div class="lap-summary-grid">
+            <div class="lap-stat-box">
+              <span class="lap-stat-label">VUELTA ACTUAL</span>
+              <span class="lap-stat-val val-cyan" id="ghostCurrentLapTime">34.21s</span>
+            </div>
+            <div class="lap-stat-box">
+              <span class="lap-stat-label">MEJOR PERS.</span>
+              <span class="lap-stat-val val-green" id="ghostPbLapTime">33.98s</span>
+            </div>
+            <div class="lap-stat-box">
+              <span class="lap-stat-label">RÉCORD PISTA</span>
+              <span class="lap-stat-val val-purple" id="ghostRecordLapTime">33.45s</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista de 3 Sectores F1 -->
+        <div class="sectors-list-container" id="sectorsListContainer"></div>
+
+        <!-- Telemetría Comparativa de Velocidad -->
+        <div class="speed-graph-card">
+          <div class="graph-header-row">
+            <span class="graph-title-tag">// TELEMETRÍA DE VELOCIDAD POR TRAMO</span>
+            <div class="graph-legend">
+              <span class="legend-item"><span class="legend-dot dot-ghost"></span> Ghost (PB)</span>
+              <span class="legend-item"><span class="legend-dot dot-pilot"></span> Tú</span>
+            </div>
+          </div>
+
+          <div class="speed-graph-bars" id="speedGraphBars"></div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================
+           MÓDULO 4: TORNEOS LAN & EVENTOS
+           ========================================== -->
+      <section class="tab-view" id="viewTournaments">
+        
+        <div class="tournaments-hero-banner">
+          <div class="banner-top-tag">
+            <i class="fa-solid fa-tower-cell"></i> NODO LAN PRESENCIAL BOGOTÁ
+          </div>
+          <h2 class="banner-headline">Torneos & Eventos Oficiales</h2>
+          <p class="banner-lead-text">
+            Inscripciones directas y control de acceso digital al Paddock LAN con verificación QR en boxes.
+          </p>
+        </div>
+
+        <div class="tournaments-grid-container" id="tournamentsGridContainer"></div>
+
+      </section>
+
+      <!-- ==========================================
+           MÓDULO 5: PASAPORTE DE PILOTO & LEADERBOARD
+           ========================================== -->
+      <section class="tab-view" id="viewPassport">
+        
+        <div class="pilot-passport-card">
+          <div class="passport-header-row">
+            <div class="pilot-avatar-frame">
+              <img src="assets/img/team/pilot_1.png" alt="Avatar Piloto" class="pilot-avatar-img" id="passAvatarImg">
+              <span class="status-online-dot"></span>
+            </div>
+
+            <div class="pilot-identity-info">
+              <div class="pilot-callsign-row">
+                <h3 class="pilot-callsign-txt" id="passPilotNick">CyberRacer_X</h3>
+                <span class="pilot-number-badge" id="passPilotNum">#07</span>
+              </div>
+              <span class="pilot-real-name" id="passRealName">Alex Silva R. • Bogotá, COL</span>
+              <div class="pilot-tier-pill" id="passLicenseTier">APEX S-CLASS PRO LICENSED</div>
+            </div>
+          </div>
+
+          <div class="passport-metrics-strip">
+            <div class="metric-cell">
+              <span class="metric-cell-label">PUNTAJE ELO</span>
+              <span class="metric-cell-val" id="passEloScore">1,250</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell-label">TROFEOS ORO</span>
+              <span class="metric-cell-val" style="color:var(--accent-gold);" id="passGoldTrophies">14</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell-label">PODIOS</span>
+              <span class="metric-cell-val" style="color:var(--accent-cyan);" id="passPodiumsCount">26</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell-label">CARRERAS</span>
+              <span class="metric-cell-val" id="passRacesCount">34</span>
+            </div>
+          </div>
+
+          <!-- BOTÓN DESPLEGABLE: VER FICHA TÉCNICA Y PASAPORTE COMPLETO -->
+          <button class="btn-toggle-passport-details" id="btnTogglePassportDetails">
+            <span id="togglePassportBtnText"><i class="fa-solid fa-id-card-clip"></i> VER PASAPORTE COMPLETO & FICHA TÉCNICA</span>
+            <i class="fa-solid fa-chevron-down" id="togglePassportIcon"></i>
+          </button>
+
+          <!-- SECCIÓN DESPLEGABLE: DATOS COMPLETOS DE PARTICIPANTE Y CHASIS -->
+          <div class="passport-expanded-drawer" id="passportExpandedDrawer">
+            
+            <div class="expanded-section-block">
+              <span class="expanded-block-title"><i class="fa-solid fa-user-shield"></i> DATOS OFICIALES DE PARTICIPANTE</span>
+              <div class="expanded-data-grid">
+                <div class="data-item">
+                  <span class="data-lbl">FIA-APEX ID:</span>
+                  <span class="data-val" id="expFiaId">APX-2026-COL-0084</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">GRUPO SANGUÍNEO:</span>
+                  <span class="data-val" id="expBloodType">O POSITIVO (O+)</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">ESCUDERÍA OFICIAL:</span>
+                  <span class="data-val" id="expTeamName">Redline Dynamics FPV</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">SUPERLICENCIA APEX:</span>
+                  <span class="data-val val-green">12 / 12 PTS (LIMPIA)</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">CONTACTO DE BOXES:</span>
+                  <span class="data-val">+57 (310) 849-2100</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">ESTADO MÉDICO:</span>
+                  <span class="data-val val-cyan">APTO COMPETICIÓN</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="expanded-section-block">
+              <span class="expanded-block-title"><i class="fa-solid fa-microchip"></i> FICHA TÉCNICA DEL CHASIS ZERO-1</span>
+              <div class="expanded-data-grid">
+                <div class="data-item">
+                  <span class="data-lbl">PESO EN BÁSCULA:</span>
+                  <span class="data-val">482g (Tolerancia ±5g)</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">MOTORIZACIÓN:</span>
+                  <span class="data-val">Brushless 3500KV Spec A</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">RELACIÓN PIÑÓN/CORONA:</span>
+                  <span class="data-val">19T / 48T (Ratio 2.52)</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">BATERÍA ASIGNADA:</span>
+                  <span class="data-val">LiPo 2S 7.4V 1500mAh 100C</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">CANAL RF VTX 5.8GHz:</span>
+                  <span class="data-val val-purple">CH-R1 (5658 MHz)</span>
+                </div>
+                <div class="data-item">
+                  <span class="data-lbl">FIRMWARE ESC:</span>
+                  <span class="data-val">ApexBLHeli_S v3.2.1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="expanded-qr-pass-box">
+              <i class="fa-solid fa-qrcode qr-passport-icon"></i>
+              <div class="qr-passport-meta">
+                <strong>PASAPORTE DIGITAL VERIFICADO</strong>
+                <span>CÓDIGO: APX-PILOT-8491-CYBERRACER</span>
+                <p>Presenta este pasaporte en la mesa de comisarios para la verificación de peso y telemetría.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="leaderboard-container">
+          <span class="hud-title-tag">// CLASIFICACIÓN OFICIAL LAN BOGOTÁ</span>
+
+          <div class="leaderboard-filter-tabs">
+            <button class="btn-filter-tab active" data-filter="elo">Top ELO</button>
+            <button class="btn-filter-tab" data-filter="tiempos">Récords</button>
+            <button class="btn-filter-tab" data-filter="victorias">Victorias</button>
+          </div>
+
+          <div class="leaderboard-table-panel" id="leaderboardTablePanel"></div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- 3. BARRA DE NAVEGACIÓN INFERIOR (5 PESTAÑAS COMPLETAS) -->
+    <nav class="app-bottom-nav">
+      <button class="nav-tab-btn active" data-tab="viewCockpit">
+        <i class="fa-solid fa-gauge-high"></i>
+        <span class="nav-tab-label">COCKPIT</span>
+      </button>
+
+      <button class="nav-tab-btn" data-tab="viewLive">
+        <i class="fa-solid fa-tower-broadcast"></i>
+        <span class="nav-tab-label">EN VIVO</span>
+      </button>
+
+      <button class="nav-tab-btn" data-tab="viewGhost">
+        <i class="fa-solid fa-chart-line"></i>
+        <span class="nav-tab-label">TELEMETRÍA</span>
+      </button>
+
+      <button class="nav-tab-btn" data-tab="viewTournaments">
+        <i class="fa-solid fa-trophy"></i>
+        <span class="nav-tab-label">TORNEOS</span>
+      </button>
+
+      <button class="nav-tab-btn" data-tab="viewPassport">
+        <i class="fa-solid fa-id-card"></i>
+        <span class="nav-tab-label">PASAPORTE</span>
+      </button>
+    </nav>
+
+    <!-- ==========================================
+         MODALES FLOTANTES
+         ========================================== -->
+
+    <!-- Modal 0: Autenticación / Log In de Piloto -->
+    <div class="modal-screen-overlay" id="modalLogin">
+      <div class="modal-inner-card login-modal-card">
+        <div class="modal-head-row">
+          <span class="modal-head-title">// INGRESO AL PADDOCK APEXDRIVE</span>
+          <button class="btn-close-modal" id="btnCloseLoginModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="login-brand-intro">
+          <img src="assets/img/logo.png" alt="ApexDrive" class="login-logo-img">
+          <h3>AUTENTICACIÓN DE PILOTO</h3>
+          <p>Ingresa tu Gamertag o selecciona un perfil oficial de la escudería.</p>
+        </div>
+
+        <form id="formPilotLogin" class="modal-form-stack">
+          <div class="form-field-group">
+            <label class="field-label">CALLSIGN / GAMERTAG DE PILOTO</label>
+            <input type="text" class="field-input-box" id="inputLoginCallsign" value="CyberRacer_X" placeholder="Ej: Kaizen_01, Valkyrie_09" required>
+          </div>
+
+          <div class="form-field-group">
+            <label class="field-label">PIN DE TELEMETRÍA / ACCESO BOXES</label>
+            <input type="password" class="field-input-box" id="inputLoginPin" value="7788" placeholder="****" required>
+          </div>
+
+          <div class="quick-pilot-picker">
+            <span class="picker-label">Perfiles rápidos disponibles:</span>
+            <div class="picker-chips-row">
+              <button type="button" class="btn-quick-pilot" data-callsign="CyberRacer_X" data-name="Alex Silva R." data-tier="APEX S-CLASS PRO">CyberRacer_X</button>
+              <button type="button" class="btn-quick-pilot" data-callsign="KAIZEN-01" data-name="Alejandro Silva" data-tier="APEX S-CLASS">KAIZEN-01</button>
+              <button type="button" class="btn-quick-pilot" data-callsign="VALKYRIE-09" data-name="Elena Rostova" data-tier="APEX S-CLASS">VALKYRIE-09</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-confirm-reg">
+            <i class="fa-solid fa-right-to-bracket"></i> INGRESAR AL PADDOCK
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 1: Formulario de Inscripción a Torneo -->
+    <div class="modal-screen-overlay" id="modalRegistration">
+      <div class="modal-inner-card">
+        <div class="modal-head-row">
+          <span class="modal-head-title">// REGISTRO DE PILOTO LAN</span>
+          <button class="btn-close-modal" id="btnCloseRegModal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="selected-event-box">
+          <div class="selected-ev-title" id="modalTrnTitle">Torneo Seleccionado</div>
+          <div class="selected-ev-track" id="modalTrnTrack">Pista LAN Bogotá</div>
+        </div>
+
+        <form id="formTournamentReg" class="modal-form-stack">
+          <div class="form-field-group">
+            <label class="field-label">GAMERTAG / NICK DE PILOTO</label>
+            <input type="text" class="field-input-box" id="inputPilotNick" value="CyberRacer_X" required>
+          </div>
+
+          <div class="form-field-group">
+            <label class="field-label">ESCUDERÍA / EQUIPO</label>
+            <input type="text" class="field-input-box" id="inputPilotTeam" value="Redline Dynamics" required>
+          </div>
+
+          <div class="form-field-group">
+            <label class="field-label">ESPECIFICACIÓN DE CHASIS</label>
+            <div class="standard-chassis-badge">
+              <i class="fa-solid fa-shield-halved"></i>
+              <div class="chassis-badge-info">
+                <strong>ApexDrive Zero-1 (PETG Spec A)</strong>
+                <span>Chasis único estandarizado oficial</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-confirm-reg">CONFIRMAR TELEMETRÍA E INSCRIPCIÓN</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal 2: Ticket Digital QR de Acceso al Paddock -->
+    <div class="modal-screen-overlay" id="modalTicketSuccess">
+      <div class="ticket-pass-card">
+        <i class="fa-solid fa-circle-check ticket-icon-check"></i>
+        <h3 class="ticket-pass-title">¡INSCRIPCIÓN CONFIRMADA!</h3>
+        <p class="ticket-pass-sub">
+          Cupo asignado en el nodo de cronometraje presencial de Bogotá.
+        </p>
+
+        <div class="qr-code-box">
+          <i class="fa-solid fa-qrcode qr-dummy-graphic"></i>
+          <span class="qr-pass-code-txt" id="ticketPassCode">PASS: APEX-LAN-9921</span>
+          <p class="qr-help-txt">Presenta este código al ingresar al paddock LAN.</p>
+        </div>
+
+        <button class="btn-dismiss-ticket" id="btnDismissTicket">LISTO // VOLVER AL HUB</button>
+      </div>
+    </div>
+
+    <!-- Modal 3: Drawer de Apex AI Telemetry Coach -->
+    <div class="ai-modal-drawer" id="aiCoachDrawer">
+      <div class="ai-drawer-sheet">
+        <div class="ai-sheet-header">
+          <div class="ai-identity-badge">
+            <div class="ai-icon-bubble"><i class="fa-solid fa-robot"></i></div>
+            <div>
+              <span class="ai-engine-tag">APEX AI TELEMETRY ENGINE</span>
+              <h4 class="ai-engine-title">Informe Técnico de Carrera</h4>
+            </div>
+          </div>
+          <button class="btn-close-ai-sheet" id="btnCloseAiSheet"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="ai-insight-hero-card">
+          <div class="ai-insight-top-bar">
+            <span class="ai-cat-pill">FRENADA TÉCNICA</span>
+            <span class="ai-gain-pill"><i class="fa-solid fa-chart-line"></i> Ganancia estimada: -0.22s</span>
+          </div>
+          <h4 class="ai-insight-headline">Optimización de Trazada en Sector 2 (Chicana S)</h4>
+          <p class="ai-insight-lead">
+            Estás soltando el acelerador 4 metros antes en la entrada de la chicana. Puedes ganar hasta 0.22s por vuelta si mantienes el gas 0.3s adicionales antes de transferir pesos.
+          </p>
+        </div>
+
+        <div class="ai-section-box">
+          <div class="ai-section-head">
+            <i class="fa-solid fa-bullseye"></i> ANÁLISIS DE TELEMETRÍA EN CURVA
+          </div>
+          <p class="ai-section-body-text">
+            Al aproximarte al vértice de TRK-01 S2, entra abriendo la dirección para cortar el segundo vértice con mayor aceleración de salida hacia la recta.
+          </p>
+        </div>
+
+        <div class="ai-chassis-box">
+          <div class="ai-section-head">
+            <i class="fa-solid fa-microchip"></i> COMPORTAMIENTO CHASIS ZERO-1 (PETG)
+          </div>
+          <p class="ai-section-body-text">
+            La estructura modular de PETG tiene excelente rigidez torsional. Confía en el agarre del tren delantero al transferir el acelerador.
+          </p>
+        </div>
+
+        <button class="btn-apply-ai-sim" id="btnApplyAiSim">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> SIMULAR MEJORA EN TELEMETRÍA (-0.22s)
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SCRIPT MAESTRO AUTÓNOMO Y BLINDADO -->
+  <script src="js/app.js"></script>
+</body>
+</html>
