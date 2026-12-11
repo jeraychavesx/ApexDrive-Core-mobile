@@ -40,11 +40,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Telemetría en Vivo (Cockpit)
     telemetry: {
-      speed: 44.8,
-      rpm: 5400,
+      speed: 5.0,
+      rpm: 1550,
       maxRpm: 9200,
-      gear: 2,
-      throttle: 78,
+      gear: 1,
+      throttle: 9,
       delta: -0.28,
       position: 2,
       totalDrivers: 16,
@@ -264,10 +264,41 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const navTabs = document.querySelectorAll('.nav-tab-btn');
   const views = document.querySelectorAll('.tab-view');
+  const hexNav = document.getElementById('hexNav');
+  const hexToggle = document.getElementById('hexNavToggle');
+  const hexOptions = document.getElementById('hexNavOptions');
+  const hexBackdrop = document.getElementById('hexNavBackdrop');
+  const appHeader = document.querySelector('.app-header-hud');
+  const appMain = document.querySelector('.app-view-container');
+
+  function setMenuOpen(open) {
+    hexOptions.hidden = !open;
+    hexBackdrop.hidden = !open;
+    hexNav.classList.toggle('is-open', open);
+    hexToggle.setAttribute('aria-expanded', String(open));
+    hexToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    // El contenido detrás del menú no debe recibir foco ni interacciones.
+    appHeader.inert = open;
+    appMain.inert = open;
+    if (!open) hexToggle.focus();
+  }
+  hexToggle.addEventListener('click', () => setMenuOpen(hexToggle.getAttribute('aria-expanded') !== 'true'));
+  hexBackdrop.addEventListener('click', () => setMenuOpen(false));
+  hexNav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || hexOptions.hidden) return;
+    const controls = [hexToggle, ...navTabs];
+    const index = controls.indexOf(document.activeElement);
+    event.preventDefault();
+    const next = event.shiftKey ? (index <= 0 ? controls.length - 1 : index - 1) : (index + 1) % controls.length;
+    controls[next].focus();
+  });
 
   function switchTab(targetTabId) {
     navTabs.forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-tab') === targetTabId);
+      const active = btn.getAttribute('data-tab') === targetTabId;
+      btn.classList.toggle('active', active);
+      if (active) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
     });
 
     views.forEach(v => {
@@ -283,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
   navTabs.forEach(btn => {
     btn.addEventListener('click', () => {
       const tabId = btn.getAttribute('data-tab');
-      if (tabId) switchTab(tabId);
+      if (tabId) { switchTab(tabId); setMenuOpen(false); appMain.scrollTop = 0; }
     });
   });
 
@@ -339,11 +370,12 @@ document.addEventListener('DOMContentLoaded', () => {
         t.speed = Math.min(58.5, t.speed + 0.9);
         t.rpm = Math.min(9200, t.rpm + 260);
       } else {
-        const jitter = (Math.random() - 0.48) * 0.8;
-        t.speed = Math.max(36.0, Math.min(54.5, t.speed + jitter));
-        t.rpm = Math.max(3800, Math.min(8800, Math.round(t.speed * 155 + (Math.random() * 200 - 100))));
-        t.throttle = Math.max(45, Math.min(95, Math.round((t.speed / 58) * 100)));
+        // En modo demo se desacelera de forma gradual hacia una velocidad baja.
+        const jitter = (Math.random() - 0.5) * 0.16;
+        t.speed = Math.max(3, Math.min(58.5, t.speed + (5 - t.speed) * 0.012 + jitter));
+        t.throttle = Math.max(5, Math.min(100, Math.round((t.speed / 58) * 100)));
       }
+      t.rpm = Math.max(850, Math.min(9200, Math.round(850 + t.speed * 140)));
       t.gear = t.rpm > 7200 ? 3 : t.rpm > 4500 ? 2 : 1;
       t.delta = parseFloat((t.delta + (Math.random() - 0.52) * 0.02).toFixed(2));
     }
@@ -846,6 +878,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!hexOptions.hidden) { setMenuOpen(false); return; }
       modalLogin?.classList.remove('active');
       regModal?.classList.remove('active');
       qrModal?.classList.remove('active');
