@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ApexDrive Mobile App Core - Beta 2.5</title>
   <link rel="icon" href="assets/img/logo.png" type="image/x-icon">
 
@@ -35,7 +35,7 @@
         <!-- Botón / Badge de Usuario Logueado -->
         <button class="btn-pilot-session" id="btnOpenLoginModal" title="Cuenta de Piloto">
           <i class="fa-solid fa-user-astronaut"></i>
-          <span class="session-pilot-callsign" id="headerPilotCallsign">CyberRacer_X</span>
+          <span aria-hidden="true">DEMO</span><span class="session-pilot-callsign" id="headerPilotCallsign">CyberRacer_X</span>
         </button>
 
         <!-- Botón Apex AI Coach -->
@@ -396,36 +396,6 @@
               </div>
             </div>
 
-            <div class="expanded-section-block">
-              <span class="expanded-block-title"><i class="fa-solid fa-microchip"></i> FICHA TÉCNICA DEL CHASIS ZERO-1</span>
-              <div class="expanded-data-grid">
-                <div class="data-item">
-                  <span class="data-lbl">PESO EN BÁSCULA:</span>
-                  <span class="data-val">482g (Tolerancia ±5g)</span>
-                </div>
-                <div class="data-item">
-                  <span class="data-lbl">MOTORIZACIÓN:</span>
-                  <span class="data-val">Brushless 3500KV Spec A</span>
-                </div>
-                <div class="data-item">
-                  <span class="data-lbl">RELACIÓN PIÑÓN/CORONA:</span>
-                  <span class="data-val">19T / 48T (Ratio 2.52)</span>
-                </div>
-                <div class="data-item">
-                  <span class="data-lbl">BATERÍA ASIGNADA:</span>
-                  <span class="data-val">LiPo 2S 7.4V 1500mAh 100C</span>
-                </div>
-                <div class="data-item">
-                  <span class="data-lbl">CANAL RF VTX 5.8GHz:</span>
-                  <span class="data-val val-purple">CH-R1 (5658 MHz)</span>
-                </div>
-                <div class="data-item">
-                  <span class="data-lbl">FIRMWARE ESC:</span>
-                  <span class="data-val">ApexBLHeli_S v3.2.1</span>
-                </div>
-              </div>
-            </div>
-
             <div class="expanded-qr-pass-box">
               <i class="fa-solid fa-qrcode qr-passport-icon"></i>
               <div class="qr-passport-meta">
@@ -453,9 +423,35 @@
 
       </section>
 
+      <!-- TIENDA: vista anticipada, sin catálogo ni pagos activos -->
+      <section class="tab-view" id="viewStore" aria-labelledby="storeTitle">
+        <div class="store-hero">
+          <div class="store-hero-top"><span class="store-eyebrow">// APEXDRIVE REWARDS</span><span class="store-coming">PRÓXIMAMENTE</span></div>
+          <h2 id="storeTitle">El podio tiene sus recompensas<span>.</span></h2>
+          <p>Estamos preparando un espacio para llevar ApexDrive más allá de la pista.</p>
+          <div class="store-hero-foot"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> HECHO PARA PILOTOS</div>
+        </div>
+        <div class="store-wallet">
+          <div class="store-wallet-icon"><i class="fa-solid fa-trophy" aria-hidden="true"></i></div>
+          <div><span class="store-label">PUNTOS DE CARRERA</span><strong>Próximamente</strong><p>El saldo y las reglas de puntos por podios están por definir.</p></div>
+          <i class="fa-solid fa-lock store-lock" aria-hidden="true"></i>
+        </div>
+        <div class="store-section-heading"><div><span class="store-eyebrow">// COLECCIÓN OFICIAL</span><h3>La tienda está en boxes</h3></div><span class="store-coming">EN DESARROLLO</span></div>
+        <div class="store-empty">
+          <div class="store-empty-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></div>
+          <h4>La mercancía oficial viene en camino</h4>
+          <p>Aún no hay productos oficiales disponibles. Aquí encontrarás la colección cuando esté lista.</p>
+        </div>
+        <div class="store-options" aria-label="Formas de compra previstas">
+          <div><i class="fa-solid fa-medal" aria-hidden="true"></i><strong>Canje con puntos</strong><p>Planeado para recompensar tus podios. Condiciones por definir.</p></div>
+          <div><i class="fa-solid fa-credit-card" aria-hidden="true"></i><strong>Compra directa</strong><p>Pagos con dinero real previstos para una futura versión.</p></div>
+        </div>
+        <p class="store-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Vista anticipada: no se acumulan puntos ni se aceptan compras o pagos todavía.</p>
+      </section>
+
     </main>
 
-    <!-- 3. BARRA DE NAVEGACIÓN INFERIOR (5 PESTAÑAS COMPLETAS) -->
+    <!-- 3. BARRA DE NAVEGACIÓN INFERIOR -->
     <nav class="app-bottom-nav">
       <button class="nav-tab-btn active" data-tab="viewCockpit">
         <i class="fa-solid fa-gauge-high"></i>
@@ -481,6 +477,10 @@
         <i class="fa-solid fa-id-card"></i>
         <span class="nav-tab-label">PASAPORTE</span>
       </button>
+      <button class="nav-tab-btn" data-tab="viewStore">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="nav-tab-label">TIENDA</span>
+      </button>
     </nav>
 
     <!-- ==========================================
@@ -492,24 +492,19 @@
       <div class="modal-inner-card login-modal-card">
         <div class="modal-head-row">
           <span class="modal-head-title">// INGRESO AL PADDOCK APEXDRIVE</span>
-          <button class="btn-close-modal" id="btnCloseLoginModal"><i class="fa-solid fa-xmark"></i></button>
+          <button class="btn-close-modal" id="btnCloseLoginModal" aria-label="Cerrar inicio de sesión"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
         <div class="login-brand-intro">
           <img src="assets/img/logo.png" alt="ApexDrive" class="login-logo-img">
           <h3>AUTENTICACIÓN DE PILOTO</h3>
-          <p>Ingresa tu Gamertag o selecciona un perfil oficial de la escudería.</p>
+          <p>Explora la app con un perfil de demostración. El acceso real se conectará al servidor más adelante.</p>
         </div>
 
         <form id="formPilotLogin" class="modal-form-stack">
           <div class="form-field-group">
-            <label class="field-label">CALLSIGN / GAMERTAG DE PILOTO</label>
+            <label class="field-label" for="inputLoginCallsign">CALLSIGN DE DEMOSTRACIÓN</label>
             <input type="text" class="field-input-box" id="inputLoginCallsign" value="CyberRacer_X" placeholder="Ej: Kaizen_01, Valkyrie_09" required>
-          </div>
-
-          <div class="form-field-group">
-            <label class="field-label">PIN DE TELEMETRÍA / ACCESO BOXES</label>
-            <input type="password" class="field-input-box" id="inputLoginPin" value="7788" placeholder="****" required>
           </div>
 
           <div class="quick-pilot-picker">
@@ -522,7 +517,7 @@
           </div>
 
           <button type="submit" class="btn-confirm-reg">
-            <i class="fa-solid fa-right-to-bracket"></i> INGRESAR AL PADDOCK
+            <i class="fa-solid fa-right-to-bracket"></i> ENTRAR EN MODO DEMO
           </button>
         </form>
       </div>
@@ -533,7 +528,7 @@
       <div class="modal-inner-card">
         <div class="modal-head-row">
           <span class="modal-head-title">// REGISTRO DE PILOTO LAN</span>
-          <button class="btn-close-modal" id="btnCloseRegModal"><i class="fa-solid fa-xmark"></i></button>
+          <button class="btn-close-modal" id="btnCloseRegModal" aria-label="Cerrar inscripción"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
         <div class="selected-event-box">
@@ -543,12 +538,12 @@
 
         <form id="formTournamentReg" class="modal-form-stack">
           <div class="form-field-group">
-            <label class="field-label">GAMERTAG / NICK DE PILOTO</label>
+            <label class="field-label" for="inputPilotNick">GAMERTAG / NICK DE PILOTO</label>
             <input type="text" class="field-input-box" id="inputPilotNick" value="CyberRacer_X" required>
           </div>
 
           <div class="form-field-group">
-            <label class="field-label">ESCUDERÍA / EQUIPO</label>
+            <label class="field-label" for="inputPilotTeam">ESCUDERÍA / EQUIPO</label>
             <input type="text" class="field-input-box" id="inputPilotTeam" value="Redline Dynamics" required>
           </div>
 
@@ -595,16 +590,17 @@
             <div class="ai-icon-bubble"><i class="fa-solid fa-robot"></i></div>
             <div>
               <span class="ai-engine-tag">APEX AI TELEMETRY ENGINE</span>
-              <h4 class="ai-engine-title">Informe Técnico de Carrera</h4>
+              <h4 class="ai-engine-title">Asistente de carrera</h4>
             </div>
           </div>
-          <button class="btn-close-ai-sheet" id="btnCloseAiSheet"><i class="fa-solid fa-xmark"></i></button>
+          <button class="btn-close-ai-sheet" id="btnCloseAiSheet" aria-label="Cerrar coach"><i class="fa-solid fa-xmark"></i></button>
         </div>
 
+        <p class="coach-disclaimer">MODO DEMO: respuestas orientativas locales, no una IA conectada. La telemetría puede ser simulada.</p>
         <div class="ai-insight-hero-card">
           <div class="ai-insight-top-bar">
             <span class="ai-cat-pill">FRENADA TÉCNICA</span>
-            <span class="ai-gain-pill"><i class="fa-solid fa-chart-line"></i> Ganancia estimada: -0.22s</span>
+            <span class="ai-gain-pill"><i class="fa-solid fa-chart-line"></i> Ejemplo: -0.22s</span>
           </div>
           <h4 class="ai-insight-headline">Optimización de Trazada en Sector 2 (Chicana S)</h4>
           <p class="ai-insight-lead">
@@ -630,9 +626,18 @@
           </p>
         </div>
 
-        <button class="btn-apply-ai-sim" id="btnApplyAiSim">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> SIMULAR MEJORA EN TELEMETRÍA (-0.22s)
-        </button>
+        <div class="coach-chat" id="coachMessages" role="log" aria-live="polite" aria-label="Conversación con el coach">
+          <p class="coach-message coach-message-bot">Hola, piloto. Pregúntame por velocidad, batería, temperatura, delta, sectores o torneos. Mis respuestas son orientativas.</p>
+        </div>
+        <form id="coachForm" class="coach-form">
+          <label for="coachInput" class="coach-input-label">Pregunta al coach</label>
+          <div class="coach-input-row">
+            <input id="coachInput" class="field-input-box" type="text" maxlength="300" placeholder="Ej. ¿Cómo está mi batería?" autocomplete="off" required>
+            <button type="button" id="coachMic" class="coach-mic" aria-label="Dictar pregunta" title="Dictar pregunta"><i class="fa-solid fa-microphone" aria-hidden="true"></i><span>Voz</span></button>
+            <button type="submit" class="coach-send"><span>Enviar</span><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+          </div>
+          <p id="coachVoiceStatus" class="coach-voice-status" role="status">La voz depende del navegador y sus permisos.</p>
+        </form>
       </div>
     </div>
 

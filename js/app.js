@@ -752,16 +752,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const callsignInput = document.getElementById('inputLoginCallsign');
       const callsign = callsignInput ? callsignInput.value.trim() : 'CyberRacer_X';
 
-      appState.session.pilot.callsign = callsign;
-      if (callsign === 'KAIZEN-01') {
-        appState.session.pilot.realName = 'Alejandro Silva';
-        appState.session.pilot.number = '01';
-        appState.session.pilot.elo = 1180;
-      } else if (callsign === 'VALKYRIE-09') {
-        appState.session.pilot.realName = 'Elena Rostova';
-        appState.session.pilot.number = '09';
-        appState.session.pilot.elo = 1090;
-      }
+      // Los perfiles son únicamente datos de demostración, no autenticación.
+      const demoProfiles = {
+        'CyberRacer_X': { realName: 'Alex Silva R.', number: '07', elo: 1250, team: 'Redline Dynamics FPV', wins: 14, podiums: 26, races: 34, fiaId: 'APX-2026-COL-0084' },
+        'KAIZEN-01': { realName: 'Alejandro Silva', number: '01', elo: 1180, team: 'Apex Factory', wins: 12, podiums: 0, races: 0, fiaId: 'DEMO' },
+        'VALKYRIE-09': { realName: 'Elena Rostova', number: '09', elo: 1090, team: 'Ghost Racing', wins: 9, podiums: 0, races: 0, fiaId: 'DEMO' }
+      };
+      const demoProfile = demoProfiles[callsign] || { realName: 'Piloto demo', number: '--', elo: 0, team: 'Sin escudería', wins: 0, podiums: 0, races: 0, fiaId: 'DEMO' };
+      Object.assign(appState.session.pilot, demoProfile, { callsign });
 
       if (headerCallsign) headerCallsign.textContent = callsign;
 
@@ -780,23 +778,67 @@ document.addEventListener('DOMContentLoaded', () => {
   const aiCoachDrawer = document.getElementById('aiCoachDrawer');
   const btnOpenAiCoach = document.getElementById('btnOpenAiCoach');
   const btnCloseAiSheet = document.getElementById('btnCloseAiSheet');
-  const btnApplyAiSim = document.getElementById('btnApplyAiSim');
+  const coachForm = document.getElementById('coachForm');
+  const coachInput = document.getElementById('coachInput');
+  const coachMessages = document.getElementById('coachMessages');
+  const coachMic = document.getElementById('coachMic');
+  const coachVoiceStatus = document.getElementById('coachVoiceStatus');
+  let recognition = null;
 
   function openAiCoach() { aiCoachDrawer?.classList.add('active'); }
-  function closeAiCoach() { aiCoachDrawer?.classList.remove('active'); }
-
+  function closeAiCoach() {
+    aiCoachDrawer?.classList.remove('active');
+    if (recognition) recognition.stop();
+  }
   if (btnOpenAiCoach) btnOpenAiCoach.addEventListener('click', openAiCoach);
   if (btnCloseAiSheet) btnCloseAiSheet.addEventListener('click', closeAiCoach);
 
-  if (btnApplyAiSim) {
-    btnApplyAiSim.addEventListener('click', () => {
-      appState.telemetry.delta = -0.50;
-      btnApplyAiSim.innerHTML = '<i class="fa-solid fa-check"></i> ¡MEJORA APLICADA (-0.22s EN SECTOR 2)!';
-      setTimeout(() => {
-        closeAiCoach();
-        btnApplyAiSim.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> SIMULAR MEJORA EN TELEMETRÍA (-0.22s)';
-      }, 1200);
+  function addCoachMessage(text, author) {
+    const message = document.createElement('p');
+    message.className = `coach-message coach-message-${author}`;
+    message.textContent = text;
+    coachMessages.appendChild(message);
+    coachMessages.scrollTop = coachMessages.scrollHeight;
+  }
+
+  function coachReply(question) {
+    const q = question.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const t = appState.telemetry;
+    const source = appState.network.isWsConnected ? 'Último dato recibido por WebSocket' : 'Dato simulado, sin conexión al servidor';
+    if (/bateria|lipo|voltaje/.test(q)) return `${source}: batería ${t.batteryVoltage.toFixed(2)} V (${t.batteryPct}%). Revisa la batería y sigue los límites seguros del fabricante antes de correr.`;
+    if (/temperatura|calor|esc/.test(q)) return `${source}: temperatura del ESC ${t.escTemp.toFixed(1)} °C. Si sube demasiado, detén el vehículo y verifica los límites del fabricante.`;
+    if (/velocidad|rpm|motor|marcha/.test(q)) return `${source}: ${t.speed.toFixed(1)} km/h, ${t.rpm} RPM y marcha ${t.gear}. Compara estos valores con tus vueltas anteriores para identificar tendencias.`;
+    if (/delta|vuelta|tiempo/.test(q)) return `${source}: delta ${t.delta > 0 ? '+' : ''}${t.delta.toFixed(2)} s. Un delta negativo indica ventaja frente a la referencia mostrada.`;
+    if (/sector|curva|fren|chicana|trazad/.test(q)) return 'Revisa la pestaña Telemetría para comparar sectores y ghost. Como punto de partida, busca frenadas progresivas y una salida limpia; este consejo no sustituye un análisis de datos real.';
+    if (/torneo|registro|inscri|evento/.test(q)) return 'En Torneos puedes explorar los eventos y probar el registro. Por ahora las inscripciones y el pase de esta app son demostrativos.';
+    if (/ayuda|hola|que puedes/.test(q)) return 'Puedo orientarte sobre batería, temperatura, velocidad, delta, sectores y torneos con reglas locales. Para un análisis conversacional real será necesaria una integración de IA.';
+    return 'No tengo una respuesta para esa pregunta en modo demo. Prueba con batería, temperatura, velocidad, delta, sectores o torneos.';
+  }
+
+  coachForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const question = coachInput.value.trim();
+    if (!question) return;
+    addCoachMessage(question, 'user');
+    addCoachMessage(coachReply(question), 'bot');
+    coachInput.value = '';
+  });
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (coachMic && SpeechRecognition && window.isSecureContext) {
+    recognition = new SpeechRecognition();
+    recognition.lang = 'es-CO';
+    recognition.interimResults = false;
+    recognition.onstart = () => { coachVoiceStatus.textContent = 'Escuchando…'; coachMic.setAttribute('aria-pressed', 'true'); };
+    recognition.onresult = (event) => { coachInput.value = event.results[0][0].transcript; coachVoiceStatus.textContent = 'Texto listo para revisar y enviar.'; coachInput.focus(); };
+    recognition.onerror = () => { coachVoiceStatus.textContent = 'No se pudo usar el micrófono. Revisa los permisos o escribe tu pregunta.'; };
+    recognition.onend = () => { coachMic.setAttribute('aria-pressed', 'false'); };
+    coachMic.addEventListener('click', () => {
+      try { recognition.start(); } catch (error) { coachVoiceStatus.textContent = 'El micrófono ya está activo o no está disponible.'; }
     });
+  } else if (coachMic) {
+    coachMic.disabled = true;
+    coachVoiceStatus.textContent = 'Dictado no disponible: usa un navegador compatible en una conexión segura y escribe tu pregunta.';
   }
 
   window.addEventListener('keydown', (e) => {
@@ -804,7 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
       modalLogin?.classList.remove('active');
       regModal?.classList.remove('active');
       qrModal?.classList.remove('active');
-      aiCoachDrawer?.classList.remove('active');
+      closeAiCoach();
     }
   });
 
