@@ -2275,3 +2275,46 @@ input, textarea { user-select: text; font-size: 16px !important; }
 }
 @media (min-width: 600px) { .nav-tab-label { font-size: .65rem; } .store-hero { padding: 28px; } }
 @media (max-height: 500px) and (orientation: landscape) { .nav-tab-label { font-size: .48rem; } }
+
+/* Superficies oscuras y trazos discretos de circuito. */
+:root {
+  --bg-primary: #080608;
+  --bg-secondary: #100a0d;
+  --bg-tertiary: #1b1014;
+  --bg-card: #150d11;
+  --border-dark: #352127;
+}
+.mobile-app-root {
+  background-color: #080608;
+  background-image: radial-gradient(ellipse at 85% 0%, rgba(126, 14, 35, .12), transparent 45%), url('../assets/img/circuit-pattern.svg');
+  background-size: auto, 320px 320px;
+}
+.app-header-hud, .app-bottom-nav { background: rgba(15, 9, 12, .98); }
+.btn-pilot-session { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; flex: 0 0 44px; }
+.header-pilot-avatar { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.btn-pilot-session:hover { background: transparent; box-shadow: 0 0 14px rgba(255,36,68,.3); }
+
+/* El menú conserva objetivos táctiles y se desplaza en pantallas muy estrechas. */
+.app-bottom-nav { overflow-x: auto; overscroll-behavior-x: contain; grid-template-columns: repeat(6, minmax(55px, 1fr)); scrollbar-width: thin; scrollbar-color: #6d2635 transparent; }
+.nav-tab-btn { min-height: 48px; }
+.nav-tab-label { font-size: .58rem; }
+.app-view-container { overflow-wrap: anywhere; }
+.header-brand { flex-shrink: 1; }
+.header-actions-group { flex-shrink: 0; }
+.modal-screen-overlay { overflow-y: auto; }
+.modal-inner-card, .ticket-pass-card { flex-shrink: 0; }
+.coach-input-row { flex-wrap: wrap; }
+.coach-input-row input { flex: 1 1 130px; }
+@media (max-width: 360px) {
+  .nav-tab-label { font-size: .55rem; }
+  .app-bottom-nav { grid-template-columns: repeat(6, minmax(56px, 1fr)); }
+  .brand-text { font-size: .75rem; }
+}
+@media (min-width: 600px) {
+  .app-bottom-nav { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .nav-tab-label { font-size: .65rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .nav-tab-btn { flex-direction: column; gap: 1px; min-height: 44px; }
+  .nav-tab-label { font-size: .55rem; }
+}

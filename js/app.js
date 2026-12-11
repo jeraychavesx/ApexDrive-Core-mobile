@@ -730,7 +730,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnOpenLoginModal = document.getElementById('btnOpenLoginModal');
   const btnCloseLoginModal = document.getElementById('btnCloseLoginModal');
   const formPilotLogin = document.getElementById('formPilotLogin');
-  const headerCallsign = document.getElementById('headerPilotCallsign');
+  const headerSession = document.getElementById('btnOpenLoginModal');
+  function updateHeaderSession() {
+    if (headerSession) headerSession.setAttribute('aria-label', `Abrir cuenta de ${appState.session.pilot.callsign} (demo)`);
+  }
 
   function openLogin() { modalLogin?.classList.add('active'); }
   function closeLogin() { modalLogin?.classList.remove('active'); }
@@ -761,7 +764,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const demoProfile = demoProfiles[callsign] || { realName: 'Piloto demo', number: '--', elo: 0, team: 'Sin escudería', wins: 0, podiums: 0, races: 0, fiaId: 'DEMO' };
       Object.assign(appState.session.pilot, demoProfile, { callsign });
 
-      if (headerCallsign) headerCallsign.textContent = callsign;
+      updateHeaderSession();
 
       try {
         localStorage.setItem('apexdrive_pilot_session', JSON.stringify(appState.session.pilot));
@@ -850,7 +853,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  if (headerCallsign) headerCallsign.textContent = appState.session.pilot.callsign;
+  updateHeaderSession();
   renderReplaysArchive();
   renderGhostModule();
   renderTournamentsModule();
