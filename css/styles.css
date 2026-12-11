@@ -2361,3 +2361,13 @@ input, textarea { user-select: text; font-size: 16px !important; }
   .hex-nav-options[hidden] { display: none; }
   .hex-nav-item, .hex-nav-item:nth-child(n) { position: relative; left: auto; top: auto; width: 82px; height: 70px; transform: none; }
 }
+
+/* Iconos locales: el menú y el perfil funcionan incluso sin conexión a CDNs. */
+.hex-nav-icon { display: block; width: 21px; height: 21px; color: #ff7185; flex-shrink: 0; }
+.hex-toggle-icon { display: block; width: 22px; height: 22px; }
+.hex-toggle-icon svg { display: block; width: 100%; height: 100%; }
+.hex-icon-close { display: none; }
+.hex-nav.is-open .hex-toggle-icon { transform: none; }
+.hex-nav.is-open .hex-icon-menu { display: none; }
+.hex-nav.is-open .hex-icon-close { display: block; }
+.header-pilot-avatar { width: 44px; height: 44px; display: block; flex-shrink: 0; }
