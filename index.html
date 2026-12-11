@@ -57,7 +57,7 @@
         <div class="hud-card tachometer-card">
           <div class="hud-card-header">
             <span class="hud-title-tag">// ENGINE TELEMETRY & TACHOMETER</span>
-            <span class="gear-indicator" id="cockpitGear">GEAR 2</span>
+            <span class="gear-indicator" id="cockpitGear">GEAR 1</span>
           </div>
 
           <!-- Barra de 8 LEDs Reactivos -->
@@ -75,10 +75,10 @@
           <!-- Fila de RPM y PWM -->
           <div class="rpm-meta-row">
             <div class="rpm-display-wrap">
-              <span class="rpm-counter" id="cockpitRpmVal">5400</span>
+              <span class="rpm-counter" id="cockpitRpmVal">1550</span>
               <span class="rpm-unit-label">RPM</span>
             </div>
-            <div class="throttle-pwm-badge" id="cockpitThrottlePwm">PWM: 78%</div>
+            <div class="throttle-pwm-badge" id="cockpitThrottlePwm">PWM: 9%</div>
           </div>
         </div>
 
@@ -88,7 +88,7 @@
           <div class="stat-tile speed-tile">
             <span class="stat-tile-label">VELOCIDAD</span>
             <div class="speed-value-wrap">
-              <span class="speed-huge-text" id="cockpitSpeedVal">44.8</span>
+              <span class="speed-huge-text" id="cockpitSpeedVal">5.0</span>
               <span class="speed-kmh-text">KM/H</span>
             </div>
             <div class="speed-progress-bar">
@@ -450,35 +450,19 @@
 
     </main>
 
-    <!-- 3. BARRA DE NAVEGACIÓN INFERIOR -->
-    <nav class="app-bottom-nav">
-      <button class="nav-tab-btn active" data-tab="viewCockpit">
-        <i class="fa-solid fa-gauge-high"></i>
-        <span class="nav-tab-label">COCKPIT</span>
-      </button>
-
-      <button class="nav-tab-btn" data-tab="viewLive">
-        <i class="fa-solid fa-tower-broadcast"></i>
-        <span class="nav-tab-label">EN VIVO</span>
-      </button>
-
-      <button class="nav-tab-btn" data-tab="viewGhost">
-        <i class="fa-solid fa-chart-line"></i>
-        <span class="nav-tab-label">TELEMETRÍA</span>
-      </button>
-
-      <button class="nav-tab-btn" data-tab="viewTournaments">
-        <i class="fa-solid fa-trophy"></i>
-        <span class="nav-tab-label">TORNEOS</span>
-      </button>
-
-      <button class="nav-tab-btn" data-tab="viewPassport">
-        <i class="fa-solid fa-id-card"></i>
-        <span class="nav-tab-label">PASAPORTE</span>
-      </button>
-      <button class="nav-tab-btn" data-tab="viewStore">
-        <i class="fa-solid fa-bag-shopping"></i>
-        <span class="nav-tab-label">TIENDA</span>
+    <!-- Menú radial hexagonal -->
+    <nav class="hex-nav" id="hexNav" aria-label="Navegación principal">
+      <div class="hex-nav-backdrop" id="hexNavBackdrop" hidden></div>
+      <div class="hex-nav-options" id="hexNavOptions" hidden>
+        <button class="nav-tab-btn hex-nav-item active" data-tab="viewCockpit" aria-current="page"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span class="nav-tab-label">COCKPIT</span></button>
+        <button class="nav-tab-btn hex-nav-item" data-tab="viewLive"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i><span class="nav-tab-label">EN VIVO</span></button>
+        <button class="nav-tab-btn hex-nav-item" data-tab="viewGhost"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span class="nav-tab-label">TELEMETRÍA</span></button>
+        <button class="nav-tab-btn hex-nav-item" data-tab="viewTournaments"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span class="nav-tab-label">TORNEOS</span></button>
+        <button class="nav-tab-btn hex-nav-item" data-tab="viewPassport"><i class="fa-solid fa-id-card" aria-hidden="true"></i><span class="nav-tab-label">PASAPORTE</span></button>
+        <button class="nav-tab-btn hex-nav-item" data-tab="viewStore"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="nav-tab-label">TIENDA</span></button>
+      </div>
+      <button class="hex-nav-toggle" id="hexNavToggle" type="button" aria-controls="hexNavOptions" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="hex-toggle-icon" aria-hidden="true"><i class="fa-solid fa-bars"></i></span><span class="hex-toggle-label">MENÚ</span>
       </button>
     </nav>
 
